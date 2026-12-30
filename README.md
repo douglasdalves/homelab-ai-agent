@@ -19,22 +19,24 @@ homelab MCP server.
 ## Architecture
 
 ```text
-┌────────────────────┐       ┌────────────────────┐
-│ User               │──────▶│ Python terminal    │
-│ Natural-language   │       │ agent              │
-│ request            │       └─────────┬──────────┘
-└────────────────────┘                 │
-                           ┌───────────┴────────────┐
-                           │                        │
-                     Ollama local             MCP over HTTP
-                     LLM inference                  │
-                                            SSH local port forward
-                                                    │
-                                          ┌─────────▼──────────┐
-                                          │ Homelab MCP server │
-                                          └─────────┬──────────┘
-                                                    │
-                                                  Docker
+                         User / terminal
+                                ↕
+                  ┌───────────────────────────┐
+                  │   Python terminal agent   │
+                  │ Allowlist · confirmation  │
+                  └───────────────────────────┘
+                                │
+              ┌─────────────────┴─────────────────┐
+         Local HTTP                         MCP over HTTP
+              ↕                                   ↕
+              │                        SSH local port forward
+              │                                   ↕
+┌───────────────────────────┐       ┌───────────────────────────┐
+│       Ollama local        │       │    Homelab MCP server     │
+│       LLM inference       │       │     Remote Linux host     │
+└───────────────────────────┘       └───────────────────────────┘
+                                                  │
+                                        Host metrics · Docker
 ```
 
 The agent connects to Ollama locally. Infrastructure requests travel through
